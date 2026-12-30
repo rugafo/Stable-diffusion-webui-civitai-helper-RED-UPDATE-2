@@ -568,8 +568,11 @@ def get_model_path_by_search_term(model_type, search_term):
     # this used to be
     # `model_sub_path = search_term.split()[0]`
     # but it was failing on models containing spaces.
-    model_hash = search_term.split()[-1]
-    model_sub_path = search_term.replace(f" {model_hash}", "")
+    search_term_parts = search_term.rsplit(" ", 1)
+    if len(search_term_parts) == 2 and re.fullmatch(r"[0-9a-fA-F]{64}", search_term_parts[1]):
+        model_sub_path = search_term_parts[0]
+    else:
+        model_sub_path = search_term
 
     if model_type == "hyper":
         model_sub_path = f"{search_term}.pt"
